@@ -6,8 +6,7 @@
 studentas::studentas() : egzaminas_(0){}
 
 studentas::studentas(const std::string& vardas, const std::string& pavarde, const std::vector<int>& namudarbai, int egzaminas):
-    vardas_(vardas),
-      pavarde_(pavarde),
+    zmogus(vardas, pavarde),
       egzaminas_(0){
     setNamudarbai(namudarbai);
     setEgzaminas(egzaminas);
@@ -17,27 +16,20 @@ studentas::studentas(std::istream& is) : egzaminas_(0){
     readStudent(is);
 }
 studentas::studentas(const studentas& kitas):
-    vardas_(kitas.vardas_),
-    pavarde_(kitas.pavarde_),
+    zmogus(kitas.vardas(), kitas.pavarde()),
     namudarbai_(kitas.namudarbai_),
     egzaminas_(kitas.egzaminas_){}
 
     studentas& studentas::operator=(const studentas& kitas){
     if (this != &kitas){
-        vardas_ = kitas.vardas_;
-        pavarde_ = kitas.pavarde_;
+            setVardas(kitas.vardas());
+    setPavarde(kitas.pavarde());
         namudarbai_ = kitas.namudarbai_;
         egzaminas_ = kitas.egzaminas_;
     }
     return *this;
 }
 studentas::~studentas() = default;
-const std::string& studentas::vardas() const{
-    return vardas_;
-}
-const std::string& studentas::pavarde() const {
-    return pavarde_;
-}
 
 const std::vector<int>& studentas::namudarbai() const{
     return namudarbai_;
@@ -45,14 +37,6 @@ const std::vector<int>& studentas::namudarbai() const{
 
 int studentas::egzaminas() const{
     return egzaminas_;
-}
-
-void studentas::setVardas(const std::string& vardas){
-    vardas_ = vardas;
-}
-
-void studentas::setPavarde(const std::string& pavarde) {
-    pavarde_ = pavarde;
 }
 
 void studentas::setNamudarbai(const std::vector<int>& namudarbai){
@@ -85,6 +69,10 @@ double studentas::galutinisVidurkis() const {
     double vidurkis = suma / namudarbai_.size();
 
     return 0.4 * vidurkis + 0.6 * egzaminas_;
+}
+
+std::string studentas::tipas() const{
+    return "Studentas";
 }
 
 std::istream& studentas::readStudent(std::istream& is){
@@ -120,8 +108,8 @@ std::istream& studentas::readStudent(std::istream& is){
     }
     int egzaminas = pazymiai.back();
     pazymiai.pop_back();
-    vardas_ = std::move(vardas);
-    pavarde_ = std::move(pavarde);
+    setVardas(vardas);
+    setPavarde(pavarde);
     namudarbai_ = std::move(pazymiai);
     egzaminas_ = egzaminas;
 
