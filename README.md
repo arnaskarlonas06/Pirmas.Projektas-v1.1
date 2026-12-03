@@ -573,3 +573,94 @@ Išvesties formatas suderintas su įvesties operatoriaus naudojamu formatu, tod�
 
 Detalesni įvesties ir išvesties naudojimo scenarijai bei demonstracijos aprašomi kitame skyriuje.
 
+
+
+## v1.2 duomenų įvestis ir išvestis
+
+### Duomenų įvedimo ir išvedimo būdai
+
+| Būdas | Aprašymas |
+|---|---|
+| Rankinis įvedimas | Studentų duomenys įvedami klaviatūra |
+| Automatinis generavimas | Programa generuoja studentų duomenis ir pažymius |
+| Nuskaitymas iš failo | Studentų duomenys nuskaitomi iš tekstinio failo |
+| Išvestis į ekraną | Studentų duomenys parodomi konsolėje |
+| Išvestis į failą | Studentų duomenys išsaugomi tekstiniame faile |
+
+### Įvesties operatorius >>
+
+v1.2 versijoje realizuotas `operator>>`, leidžiantis nuskaityti studento objektą naudojant `std::istream` srautą.
+
+Rankinės įvesties naudojimo pavyzdys:
+
+```cpp
+studentas s;
+std::cin >> s;
+```
+
+Įvedamų duomenų pavyzdys:
+
+```text
+Jonaitis Jonas 8 9 10
+```
+
+Čia `Jonaitis` yra pavardė, `Jonas` – vardas, `8` ir `9` – namų darbų pažymiai, o `10` – egzamino pažymys.
+
+Nuskaitymo iš failo pavyzdys:
+
+```cpp
+std::ifstream failas("studentai.txt");
+studentas s;
+failas >> s;
+```
+
+Abiem atvejais operatorius naudoja `readStudent()` metodą, kuris patikrina duomenų formatą ir pažymių reikšmes.
+
+### Automatinis duomenų generavimas
+
+Automatinis studentų duomenų ir pažymių generavimas išsaugotas iš ankstesnių programos versijų.
+
+Naudotojas gali pasirinkti studentų failo generavimą programos meniu. Ši funkcija nėra tiesiogiai susijusi su naujuoju `operator>>`.
+
+### Išvesties operatorius <<
+
+Perkrautas `operator<<` leidžia išvesti studento objektą į `std::ostream` srautą.
+
+Išvesties į ekraną pavyzdys:
+
+```cpp
+studentas s("Jonas", "Jonaitis", {8, 9}, 10);
+std::cout << s << '\n';
+```
+
+Numatoma išvestis:
+
+```text
+Jonaitis Jonas 8 9 10
+```
+
+Išvesties į failą pavyzdys:
+
+```cpp
+std::ofstream failas("rezultatai.txt");
+failas << s << '\n';
+```
+
+Abu operatoriai naudoja suderintą duomenų formatą: pavardė, vardas, namų darbų pažymiai ir egzamino pažymys.
+
+### v1.2 kompiliavimas ir testavimas
+
+Programa sukompiliuota naudojant Code::Blocks ir C++17 standartą.
+
+Atskiras kopijavimo konstruktoriaus, kopijavimo priskyrimo operatoriaus bei įvesties ir išvesties operatorių veikimo demonstracijas numatyta atlikti kartu su v1.5 versijos testavimu.
+
+Pateikti kodo fragmentai yra naudojimo pavyzdžiai, o ne atliktų testų rezultatai.
+
+### v1.2 išvados
+
+1. Realizuotas kopijavimo konstruktorius ir kopijavimo priskyrimo operatorius.
+2. Išsaugotas numatytasis destruktorius.
+3. Perkrautas įvesties operatorius `>>`.
+4. Perkrautas išvesties operatorius `<<`.
+5. Studentų objektus galima naudoti su standartiniais C++ įvesties ir išvesties srautais.
+6. Išsaugotas ankstesnių versijų funkcionalumas.
