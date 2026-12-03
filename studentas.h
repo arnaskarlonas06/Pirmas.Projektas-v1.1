@@ -36,5 +36,6 @@ public:
 };
 
 std::istream& operator>>(std::istream& is, studentas& s);
+std::ostream& operator<<(std::ostream& os, const studentas& s);
 
 #endif

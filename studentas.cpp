@@ -131,3 +131,14 @@ std::istream& studentas::readStudent(std::istream& is){
 std::istream& operator>>(std::istream& is, studentas& s){
     return s.readStudent(is);
 }
+std::ostream& operator<<(std::ostream& os, const studentas& s){
+    os << s.pavarde() << " " << s.vardas();
+
+    for (int pazymys : s.namudarbai()){
+        os << " " << pazymys;
+    }
+
+    os << " " << s.egzaminas();
+
+    return os;
+}
