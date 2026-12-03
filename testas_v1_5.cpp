@@ -9,6 +9,8 @@ int main(){
     static_assert(!std::is_abstract<studentas>::value, "studentas turi buti konkreti klase");
 
     studentas pirmas("Jonas", "Jonaitis", {8, 9}, 10);
+    const zmogus& bazinis = pirmas;
+    assert(bazinis.tipas() == "Studentas");
 
     studentas antras(pirmas);
     assert(antras.vardas() == "Jonas");
