@@ -16,9 +16,9 @@ public:
     studentas(const std::string& vardas, const std::string& pavarde, const std::vector<int>& namudarbai, int egzaminas);
     explicit studentas(std::istream& is);
 
-    studentas(const studentas&) = default;
+    studentas(const studentas& kitas);
     studentas(studentas&&) = default;
-    studentas& operator=(const studentas&) = default;
+    studentas& operator=(const studentas& kitas);
     studentas& operator=(studentas&&) = default;
 
     ~studentas();

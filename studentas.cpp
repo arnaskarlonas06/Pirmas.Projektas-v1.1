@@ -16,6 +16,21 @@ studentas::studentas(const std::string& vardas, const std::string& pavarde, cons
 studentas::studentas(std::istream& is) : egzaminas_(0){
     readStudent(is);
 }
+studentas::studentas(const studentas& kitas):
+    vardas_(kitas.vardas_),
+    pavarde_(kitas.pavarde_),
+    namudarbai_(kitas.namudarbai_),
+    egzaminas_(kitas.egzaminas_){}
+
+    studentas& studentas::operator=(const studentas& kitas){
+    if (this != &kitas){
+        vardas_ = kitas.vardas_;
+        pavarde_ = kitas.pavarde_;
+        namudarbai_ = kitas.namudarbai_;
+        egzaminas_ = kitas.egzaminas_;
+    }
+    return *this;
+}
 studentas::~studentas() = default;
 const std::string& studentas::vardas() const{
     return vardas_;
