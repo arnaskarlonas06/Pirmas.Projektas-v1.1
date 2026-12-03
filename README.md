@@ -685,3 +685,142 @@ Pateikti kodo fragmentai yra naudojimo pavyzdžiai, o ne atliktų testų rezulta
 Šioje nuotraukoje parodytas sėkmingas v1.2 programos kompiliavimas naudojant CMake ir MinGW.
 
 ![Sekmingas v1.2 kompiliavimas](screenshots/kompiliavimas.png)
+
+
+# Versija 1.5
+
+## Pagrindiniai pakeitimai
+
+v1.5 versijoje realizuotas klasių paveldėjimas. Vietoje vienos `studentas` klasės sukurtos dvi klasės:
+
+- `zmogus` – abstrakti bazinė klasė.
+- `studentas` – išvestinė klasė, paveldinti `zmogus`.
+
+Vardas ir pavardė perkelti į `zmogus` klasę, o namų darbų pažymiai, egzaminas ir galutinio balo skaičiavimas palikti `studentas` klasėje.
+
+## Klasių struktūra
+
+| Klasė | Tipas | Pagrindiniai duomenys ir metodai |
+|---|---|---|
+| `zmogus` | Abstrakti bazinė | Vardas, pavardė, getteriai, setteriai, virtualus destruktorius |
+| `studentas` | Išvestinė | Namų darbai, egzaminas, galutinis balas, kopijavimo metodai, įvesties / išvesties operatoriai |
+
+Paveldėjimas realizuotas naudojant:
+
+```cpp
+class studentas : public zmogus {
+```
+
+Naudojamas `public` paveldėjimas, todėl `studentas` gali naudoti bazinės klasės viešus metodus.
+
+## Abstrakčios klasės realizacija
+
+`zmogus.h` faile deklaruotas grynai virtualus metodas:
+
+```cpp
+virtual std::string tipas() const = 0;
+```
+
+Dėl `= 0` bazinė klasė yra abstrakti, todėl negalima sukurti `zmogus` tipo objekto.
+
+Bandant sukompiliuoti:
+
+```cpp
+zmogus z;
+```
+
+gaunama klaida:
+
+```text
+error: cannot declare variable 'z' to be of abstract type 'zmogus'
+```
+
+Bazinėje klasėje taip pat naudojamas virtualus destruktorius:
+
+```cpp
+virtual ~zmogus() = default;
+```
+
+Išvestinėje `studentas` klasėje abstraktus metodas realizuotas naudojant `override`:
+
+```cpp
+std::string tipas() const override;
+```
+
+Jo realizacija grąžina `"Studentas"`. Tai leidžia kurti `studentas` objektus ir demonstruoti polimorfizmą.
+
+## Rule of Three ir operatoriai
+
+Išsaugoti ir paveldėjimui pritaikyti v1.2 realizuoti metodai.
+
+| Metodas | Paskirtis |
+|---|---|
+| Kopijavimo konstruktorius | Nukopijuoja bazinės ir išvestinės klasės duomenis |
+| Kopijavimo priskyrimo operatorius | Priskiria vieno studento duomenis kitam |
+| Destruktorius | Užtikrina tinkamą objekto sunaikinimą |
+| `operator>>` | Nuskaito studento duomenis iš srauto |
+| `operator<<` | Išveda studento duomenis į srautą |
+
+Kopijavimo konstruktorius naudoja `zmogus` konstruktorių, o kopijavimo priskyrimas paveldėtus duomenis keičia per `setVardas()` ir `setPavarde()`.
+
+## Testavimas
+
+Testams sukurtas atskiras `testas_v1_5.cpp` failas.
+
+| Testas | Rezultatas |
+|---|---|
+| Kopijavimo konstruktorius | OK |
+| Kopijavimo priskyrimo operatorius | OK |
+| Įvesties operatorius `>>` | OK |
+| Išvesties operatorius `<<` | OK |
+| Bazinės klasės abstraktumas | OK |
+| Polimorfizmas | OK |
+| Bandymas sukurti `zmogus` objektą | Gauta laukiama kompiliavimo klaida |
+
+Testavimo programos kompiliavimas ir paleidimas:
+
+```cmd
+g++ -std=c++17 testas_v1_5.cpp studentas.cpp -o testas_v1_5.exe
+testas_v1_5.exe
+```
+
+Gauti rezultatai:
+
+```text
+Rule of Three: OK
+Ivesties operatorius: OK
+Isvesties operatorius: OK
+Abstrakti klase: OK
+```
+
+## Programos kompiliavimas ir paleidimas
+
+Programa kompiliuota naudojant CMake, MinGW ir C++17.
+
+```cmd
+set "PATH=C:\Program Files\CodeBlocks\MinGW\bin;%PATH%"
+cmake -S . -B build-v1.5 -G "MinGW Makefiles"
+cmake --build build-v1.5
+build-v1.5\PirmasProjektas.exe
+```
+
+Pagrindinė programa sėkmingai sukompiliuota ir paleista. Išsaugota ankstesnių versijų veikimo logika, įskaitant `vector`, `list`, tris skirstymo strategijas ir darbą su studentų failais.
+
+## Ekrano nuotraukos
+
+### Abstrakčios klasės demonstravimas
+
+![Abstrakcios klases kompiliavimo klaida](screenshots/abstrakti_klase.png)
+
+### Sėkmingi v1.5 testai
+
+![v1.5 testavimo rezultatai](screenshots/v1_5_testai.png)
+
+## Išvados
+
+1. Sukurta abstrakti `zmogus` klasė ir iš jos išvestinė `studentas` klasė.
+2. Realizuotas `public` paveldėjimas, virtualus destruktorius ir `override` metodas.
+3. Išsaugota ir pritaikyta v1.2 „Rule of Three“ bei įvesties / išvesties operatorių realizacija.
+4. Sėkmingai patikrintas abstraktumas, paveldėjimas, polimorfizmas ir pagrindinės kopijavimo bei srautų operacijos.
+5. Išsaugota ankstesnių programos versijų veikimo logika.
+
