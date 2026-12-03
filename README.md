@@ -664,3 +664,24 @@ Pateikti kodo fragmentai yra naudojimo pavyzdžiai, o ne atliktų testų rezulta
 4. Perkrautas išvesties operatorius `<<`.
 5. Studentų objektus galima naudoti su standartiniais C++ įvesties ir išvesties srautais.
 6. Išsaugotas ankstesnių versijų funkcionalumas.
+
+
+## v1.2 ekrano nuotraukos
+
+### Rule of Three realizacija
+
+Šioje nuotraukoje pateiktas kopijavimo konstruktorius, kopijavimo priskyrimo operatorius ir destruktorius.
+
+![Rule of Three realizacija](screenshots/rule_of_three.png)
+
+### Įvesties ir išvesties operatoriai
+
+Šioje nuotraukoje pateikta `operator>>` ir `operator<<` realizacija, leidžianti nuskaityti bei išvesti `studentas` objektus naudojant standartinius C++ srautus.
+
+![Ivesties ir isvesties operatoriai](screenshots/operatoriai.png)
+
+### Programos kompiliavimas naudojant CMake
+
+Šioje nuotraukoje parodytas sėkmingas v1.2 programos kompiliavimas naudojant CMake ir MinGW.
+
+![Sekmingas v1.2 kompiliavimas](screenshots/kompiliavimas.png)
