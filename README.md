@@ -445,3 +445,131 @@ Naudojant 10 studentų bandomąjį failą, iš viso gauti 3 vargšiukai ir 7 kie
 Visos išbandytos programos funkcijos veikė tinkamai.
 
 
+# Versija 1.2
+
+## Pagrindiniai pakeitimai
+
+Šioje versijoje papildyta ankstesnėje v1.1 versijoje sukurta `studentas` klasė.
+
+Pagrindiniai pakeitimai:
+
+1. Aiškiai realizuotas kopijavimo konstruktorius.
+2. Aiškiai realizuotas kopijavimo priskyrimo operatorius.
+3. Išsaugotas numatytasis destruktorius.
+4. Perkrautas įvesties operatorius `>>`.
+5. Perkrautas išvesties operatorius `<<`.
+6. Išsaugotas ankstesnis programos funkcionalumas ir visos trys studentų skirstymo strategijos.
+
+## Rule of Three realizacija
+
+`Rule of Three` – tai C++ taisyklė, susijusi su trimis specialiaisiais klasės metodais: kopijavimo konstruktoriumi, kopijavimo priskyrimo operatoriumi ir destruktoriumi.
+
+| Metodas | Realizacija | Paskirtis |
+|---|---|---|
+| Kopijavimo konstruktorius | `studentas(const studentas& kitas)` | Sukuria naują objektą, nukopijuodamas kito studento duomenis |
+| Kopijavimo priskyrimo operatorius | `operator=(const studentas& kitas)` | Kopijuoja duomenis į jau egzistuojantį objektą |
+| Destruktorius | `~studentas()` | Iškviečiamas sunaikinant studento objektą |
+
+### Kopijavimo konstruktorius
+
+Kopijavimo konstruktorius aprašytas `studentas.h` faile, o jo realizacija pateikta `studentas.cpp`.
+
+Jis nukopijuoja studento vardą, pavardę, namų darbų pažymių vektorių ir egzamino pažymį.
+
+Pavyzdys:
+
+```cpp
+studentas pirmas("Jonas", "Jonaitis", {8, 9}, 10);
+studentas antras = pirmas;
+```
+
+Šiuo atveju sukuriamas naujas objektas `antras`, kurio duomenys nukopijuojami iš `pirmas`.
+
+### Kopijavimo priskyrimo operatorius
+
+Kopijavimo priskyrimo operatorius leidžia nukopijuoti studento duomenis į jau egzistuojantį objektą.
+
+Pavyzdys:
+
+```cpp
+studentas pirmas("Jonas", "Jonaitis", {8, 9}, 10);
+studentas antras;
+antras = pirmas;
+```
+
+Operatoriaus realizacijoje naudojama sąlyga `this != &kitas`, kuri patikrina, ar objektas nėra priskiriamas pats sau.
+
+### Destruktorius
+
+Destruktorius realizuotas taip:
+
+```cpp
+studentas::~studentas() = default;
+```
+
+Kadangi klasėje naudojami `std::string` ir `std::vector`, papildomas rankinis atminties atlaisvinimas nereikalingas.
+
+Klasėje taip pat išsaugoti numatytieji perkėlimo konstruktorius ir perkėlimo priskyrimo operatorius.
+
+## Įvesties ir išvesties operatorių perkrovimas
+
+v1.2 versijoje realizuoti du papildomi operatoriai, leidžiantys naudoti `studentas` objektus su standartiniais C++ duomenų srautais.
+
+| Operatorius | Paskirtis | Naudojimo pavyzdys |
+|---|---|---|
+| `operator>>` | Nuskaito studento duomenis iš įvesties srauto | `std::cin >> s;` |
+| `operator<<` | Išveda studento duomenis į išvesties srautą | `std::cout << s;` |
+
+### Įvesties operatorius `>>`
+
+Operatorius realizuotas `studentas.cpp` faile:
+
+```cpp
+std::istream& operator>>(std::istream& is, studentas& s){
+    return s.readStudent(is);
+}
+```
+
+Operatorius naudoja jau anksčiau realizuotą `readStudent()` metodą.
+
+Duomenys nuskaitomi iš vienos eilutės tokia tvarka:
+
+`Pavarde Vardas ND1 ND2 ... Egzaminas`
+
+Pavyzdžiui:
+
+`Jonaitis Jonas 8 9 10`
+
+Paskutinis pažymys laikomas egzamino rezultatu, o ankstesni – namų darbų pažymiais.
+
+Nuskaitymo funkcija taip pat tikrina, ar pažymiai patenka į intervalą nuo 1 iki 10.
+
+### Išvesties operatorius `<<`
+
+Išvesties operatorius realizuotas `studentas.cpp` faile.
+
+Jis išveda studento pavardę, vardą, namų darbų pažymius ir egzamino rezultatą.
+
+Pavyzdys:
+
+```cpp
+studentas s("Jonas", "Jonaitis", {8, 9}, 10);
+std::cout << s;
+```
+
+Numatoma išvestis:
+
+`Jonaitis Jonas 8 9 10`
+
+Operatorius naudoja klasės getterius, todėl jam nereikia tiesiogiai pasiekti privačių studento duomenų.
+
+Išvesties formatas suderintas su įvesties operatoriaus naudojamu formatu, todėl išsaugotus studentų įrašus galima vėl nuskaityti.
+
+## v1.2 pakeitimų paskirtis
+
+Įgyvendinti metodai leidžia patogiau kopijuoti studentų objektus ir naudoti juos su C++ įvesties bei išvesties srautais.
+
+Šie operatoriai gali būti naudojami tiek esamoje programoje, tiek ateityje kuriamose programose, kurios naudos `studentas` klasę.
+
+Detalesni įvesties ir išvesties naudojimo scenarijai bei demonstracijos aprašomi kitame skyriuje.
+
