@@ -126,4 +126,8 @@ std::istream& studentas::readStudent(std::istream& is){
     egzaminas_ = egzaminas;
 
     return is;
+
+}
+std::istream& operator>>(std::istream& is, studentas& s){
+    return s.readStudent(is);
 }

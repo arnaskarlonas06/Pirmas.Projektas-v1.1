@@ -34,4 +34,7 @@ public:
     double galutinisVidurkis() const;
     std::istream& readStudent(std::istream& is);
 };
+
+std::istream& operator>>(std::istream& is, studentas& s);
+
 #endif
