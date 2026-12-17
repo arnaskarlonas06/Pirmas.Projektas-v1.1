@@ -824,3 +824,56 @@ Pagrindinė programa sėkmingai sukompiliuota ir paleista. Išsaugota ankstesni�
 4. Sėkmingai patikrintas abstraktumas, paveldėjimas, polimorfizmas ir pagrindinės kopijavimo bei srautų operacijos.
 5. Išsaugota ankstesnių programos versijų veikimo logika.
 
+# Versija 2.0
+
+## Pagrindiniai pakeitimai
+
+v2.0 versijoje papildyta projekto dokumentacija ir realizuoti automatiniai studento klasės unit testai. Išsaugotas ankstesnių versijų funkcionalumas.
+
+## Doxygen dokumentacija
+
+Naudojant Doxygen 1.18.0 sugeneruota HTML dokumentacija, aprašanti `zmogus` ir `studentas` klases.
+
+Dokumentuoti konstruktoriai, destruktoriai, getteriai, setteriai, Rule of Three metodai, galutinio pažymio skaičiavimas, įvesties ir išvesties operatoriai bei paveldėjimas.
+
+Dokumentacijos failai saugomi `doxygen/html` kataloge.
+
+Norint atidaryti dokumentaciją, reikia atsisiųsti projektą ir naršyklėje atidaryti:
+
+`doxygen/html/index.html`
+
+Dokumentaciją galima iš naujo sugeneruoti naudojant projekto `Doxyfile` konfigūracijos failą ir Doxygen programą.
+
+## Unit testai
+
+Unit testams panaudotas `doctest` 2.4.12 C++ testavimo framework'as.
+
+Testai realizuoti `tests/test_studentas.cpp` faile.
+
+| Testas | Kas tikrinama | Rezultatas |
+|---|---|---|
+| Galutinio pažymio skaičiavimas | Ar pagal formulę teisingai apskaičiuojamas galutinis balas | Passed |
+| Neteisingų pažymių tikrinimas | Ar netinkami pažymiai sukelia `std::invalid_argument` išimtį | Passed |
+| Studento kopijavimas | Kopijavimo konstruktorius, priskyrimo operatorius ir objektų nepriklausomumas | Passed |
+| Abstrakti klasė ir polimorfizmas | `zmogus` abstraktumas ir `tipas()` funkcijos veikimas | Passed |
+
+### Testų rezultatai
+
+Atlikti 4 testavimo scenarijai ir 11 patikrinimų.
+
+| Rodiklis | Rezultatas |
+|---|---|
+| Testavimo scenarijai | 4 / 4 sėkmingi |
+| Patikrinimai | 11 / 11 sėkmingi |
+| Nepavykę testai | 0 |
+| Galutinis rezultatas | SUCCESS |
+
+### Testų rezultatų nuotrauka
+
+![v2.0 unit testu rezultatai](screenshots/Unit_testai_v2.0.webp)
+
+### Išvados
+
+Doxygen dokumentacija leidžia lengviau suprasti klasių struktūrą, metodų paskirtį ir paveldėjimo ryšius.
+
+Automatiniai unit testai patvirtino, kad tikrintos `studentas` klasės funkcijos veikia pagal numatytus reikalavimus. Visi keturi testavimo scenarijai buvo įvykdyti sėkmingai.
