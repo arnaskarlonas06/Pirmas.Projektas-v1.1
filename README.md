@@ -877,3 +877,149 @@ Atlikti 4 testavimo scenarijai ir 11 patikrinimų.
 Doxygen dokumentacija leidžia lengviau suprasti klasių struktūrą, metodų paskirtį ir paveldėjimo ryšius.
 
 Automatiniai unit testai patvirtino, kad tikrintos `studentas` klasės funkcijos veikia pagal numatytus reikalavimus. Visi keturi testavimo scenarijai buvo įvykdyti sėkmingai.
+
+## v2.0 įdiegimo instrukcija
+
+### Reikalavimai
+
+Programai sukompiliuoti reikalinga:
+
+- C++17 palaikantis kompiliatorius (pvz., GCC / MinGW).
+- CMake.
+- Windows sistemoje – MinGW Makefiles generatorius ir `mingw32-make`.
+- Doxygen (tik norint iš naujo sugeneruoti HTML dokumentaciją).
+
+Unit testams naudojama `doctest` biblioteka jau įtraukta į projektą, todėl jos papildomai diegti nereikia.
+
+### Projekto atsisiuntimas
+
+Atsidarykite GitHub repoziciją ir pasirinkite `v2.0` šaką. Projektą galima atsisiųsti per **Code → Download ZIP** ir išarchyvuoti arba naudoti `git clone`.
+
+### Kompiliavimas Windows sistemoje
+
+Atidarykite CMD projekto šakniniame aplanke, kuriame yra `CMakeLists.txt`.
+
+Naudojant Code::Blocks įdiegtą MinGW kompiliatorių:
+
+```cmd
+set "PATH=C:\Program Files\CodeBlocks\MinGW\bin;%PATH%"
+cmake -S . -B build-v2.0 -G "MinGW Makefiles"
+cmake --build build-v2.0
+```
+
+Sėkmingai sukompiliavus projektą sukuriamos dvi programos:
+
+- `PirmasProjektas.exe` – pagrindinė studentų programa.
+- `studentas_testai.exe` – automatiniai unit testai.
+
+### Programos paleidimas
+
+Būnant projekto šakniniame aplanke, vykdykite:
+
+```cmd
+build-v2.0\PirmasProjektas.exe
+```
+
+## v2.0 naudojimosi instrukcija
+
+Paleidus programą, pirmiausia pasirenkamas duomenų konteineris:
+
+| Pasirinkimas | Konteineris |
+|---|---|
+| `1` | `std::vector` |
+| `2` | `std::list` |
+
+Tada pasirenkama studentų skirstymo strategija:
+
+| Pasirinkimas | Strategija |
+|---|---|
+| `1` | Studentų kopijavimas į du naujus konteinerius |
+| `2` | Vargšiukų perkėlimas, paliekant stiprius studentus pradiniame konteineryje |
+| `3` | Optimizuotas studentų skirstymas |
+
+Toliau galima pasirinkti vieną iš trijų veiksmų:
+
+| Pasirinkimas | Veiksmas |
+|---|---|
+| `1` | Įvesti studentų duomenis rankiniu būdu |
+| `2` | Nuskaityti studentų duomenis iš tekstinio failo |
+| `3` | Sugeneruoti studentų duomenų failą |
+
+### Duomenų įvedimas rankiniu būdu
+
+Pasirinkus pirmąjį veiksmą, įvedamas studento vardas, pavardė ir pažymiai. Namų darbų pažymius galima įvesti rankiniu būdu arba sugeneruoti atsitiktinai.
+
+Rankiniu būdu įvedant namų darbų pažymius, įrašytas `0` užbaigia pažymių įvedimą. Tada įvedamas egzamino rezultatas.
+
+### Studentų nuskaitymas iš failo
+
+Pasirinkus antrąjį veiksmą, įvedamas failo pavadinimas, pavyzdžiui:
+
+`kursiokai.txt`
+
+Failas turi būti pasiekiamas iš katalogo, kuriame paleista programa. Paleidžiant pagal aukščiau pateiktą instrukciją, tai yra projekto šakninis aplankas.
+
+Failo formatas:
+
+```text
+Pavarde Vardas ND1 ND2 ND3 ND4 ND5 Egzaminas
+Jonaitis Jonas 8 9 10 6 10 9
+Petraitis Petras 7 10 8 5 4 6
+```
+
+Pirmoji eilutė yra stulpelių antraštė. Kiekvienoje paskesnėje eilutėje pateikiamas vienas studentas.
+
+Nuskaičius duomenis galima pasirinkti rikiavimo kriterijų: pagal vardą, pavardę arba galutinį pažymį.
+
+Studentai suskirstomi į dvi grupes pagal galutinį balą:
+
+- Vargšiukai – galutinis balas mažesnis už 5.
+- Kietiakai – galutinis balas ne mažesnis už 5.
+
+Rezultatai įrašomi į `vargsiukai.txt` ir `kietiakiai.txt`.
+
+### Duomenų failų generavimas
+
+Pasirinkus trečiąjį veiksmą, nurodomas kuriamo failo pavadinimas ir studentų skaičius. Programa sugeneruoja atsitiktinius pažymius turinčius studentų įrašus.
+
+## Automatinių testų paleidimas
+
+Unit testai integruoti į CMake ir CTest.
+
+Sukompiliavus projektą, CMD lange vykdoma:
+
+```cmd
+ctest --test-dir build-v2.0 --output-on-failure
+```
+
+Norint pamatyti išsamius `doctest` rezultatus:
+
+```cmd
+build-v2.0\studentas_testai.exe
+```
+
+Atliekami keturi testavimo scenarijai: galutinio pažymio skaičiavimas, neteisingų pažymių atmetimas, objektų kopijavimas, abstrakčios klasės bei polimorfizmo tikrinimas.
+
+Atlikto bandymo metu visi 4 scenarijai ir 11 patikrinimų praėjo sėkmingai.
+
+## Doxygen dokumentacijos atidarymas
+
+Sugeneruota dokumentacija pateikta kataloge:
+
+`doxygen/html/`
+
+Norint ją peržiūrėti, naršyklėje atidaromas:
+
+`doxygen/html/index.html`
+
+Norint dokumentaciją sugeneruoti iš naujo, projekto šakniniame aplanke vykdoma:
+
+```cmd
+doxygen Doxyfile
+```
+
+Tam reikia įdiegtos Doxygen programos.
+
+## Galutinės versijos išvada
+
+v2.0 versijoje išsaugotas ankstesnių versijų studentų apdorojimo funkcionalumas, sukurta HTML dokumentacija ir integruoti automatiniai klasės testai. Projektą galima sukompiliuoti naudojant CMake, o testavimą atlikti naudojant CTest ir doctest.
