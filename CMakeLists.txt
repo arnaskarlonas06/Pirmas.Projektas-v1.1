@@ -10,3 +10,11 @@ pagrindinis.cpp
 funkcijos.cpp
 studentas.cpp
 )
+enable_testing()
+
+add_executable(studentas_testai
+    tests/test_studentas.cpp
+    studentas.cpp
+)
+
+add_test(NAME studentas_testai COMMAND studentas_testai)
